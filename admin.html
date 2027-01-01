@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutoring dashboard</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#222222,#f2f2f2);--soft:light-dark(#6a6a6a,#a8a8a8);--line:light-dark(#e6e6e6,#2e2e2e);--tint:light-dark(#f7f7f7,#1d1d1d);--gold:#f5a524;--goldt:light-dark(#b86e00,#ffc15c);--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--tint);color:var(--ink);font:15.5px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1.15;letter-spacing:-.02em}h1{font-size:26px}h2{font-size:18px}p{margin:0}a{color:inherit}
+.in{max-width:1100px;margin:0 auto;padding-inline:max(3vw,16px)}
+header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}header .in{display:flex;align-items:center;gap:12px;min-height:64px}
+.logo{font-weight:800;margin-right:auto;text-decoration:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:42px;padding:0 16px;font:700 14.5px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs b{display:inline-block;background:var(--gold);color:#222;border-radius:999px;padding:0 7px;margin-left:6px;font-size:12.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--gold);color:#222;font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:none}
+.btn.ln{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}.btn.dl{background:transparent;color:var(--red);border:1.5px solid var(--line)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13.5px}
+input,select,textarea{font:500 16px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:100px;resize:vertical}
+label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end}
+.soft{color:var(--soft)}.smp{font-size:13px;color:var(--soft)}
+.stt{margin-top:10px;padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px}.stt.ok{background:#e4f5e9;color:#1d6b40}.stt.er{background:#ffe3e0;color:#a3261a}
+.item{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
+.item.new{border-left:5px solid var(--gold)}
+.top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}.top b{font-size:16.5px}
+.tag{font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--tint);border:1px solid var(--line)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 18px;margin-top:8px;font-size:14.5px}.kv span{color:var(--soft)}
+.msg{margin-top:8px;white-space:pre-wrap;background:var(--tint);border-radius:10px;padding:10px 12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px}
+.acts select{width:auto;min-height:38px;padding:4px 10px}
+.chk{flex-direction:row;align-items:center;gap:6px;font-weight:600}.chk input{width:20px;min-height:20px}
+.err{color:var(--red);font-size:13px}
+.slotday{margin-top:14px}.slotday h3{font-size:14.5px;margin:0 0 6px}
+.sl{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;margin:0 6px 6px 0;font-weight:700;font-size:14px;background:var(--bg)}
+.sl.bk{background:#fff4dd;color:#3b2700;border-color:#f5d493;padding-right:12px}
+.sl button{border:0;background:var(--tint);color:var(--red);border-radius:999px;width:28px;height:28px;cursor:pointer;font-weight:800}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="logo" href="index.html">★ Online Tutoring · Dashboard</a><a class="btn ln sm" href="index.html" target="_blank" rel="noopener">View site</a><button class="btn ln sm" id="out" hidden type="button">Sign out</button></div></header>
+<main class="in" style="padding-block:20px 60px">
+  <section id="login" class="panel" style="max-width:460px;margin:40px auto">
+    <h1>Admin sign in</h1>
+    <p class="soft" style="margin-top:6px">We'll email you a sign-in link. Only emails on the admin list can get in.</p>
+    <form id="lf" novalidate style="margin-top:14px"><label>Email<input id="le" type="email" autocomplete="email" required></label><button class="btn" id="lb" type="submit" style="margin-top:12px;width:100%">Email me a sign-in link</button><p id="ls" class="stt" hidden role="status" aria-live="polite"></p></form>
+  </section>
+  <section id="app" hidden>
+    <div class="tabs" role="tablist" id="tabs"></div>
+
+    <div data-p="req">
+      <div class="panel" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h2>Requests &amp; messages</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="rqf" aria-label="Filter" style="width:auto"><option value="open">Needs a reply</option><option value="all">Everything</option><option value="booking">Bookings</option><option value="message">Messages</option></select><input id="rqs" placeholder="Search name or email" aria-label="Search" style="width:220px"></div></div>
+      <div id="rql"></div>
+    </div>
+
+    <div data-p="cal" hidden>
+      <div class="panel"><h2>Add open times</h2><p class="smp" style="margin-top:4px">Times are Eastern. Parents only see times that aren't booked yet.</p>
+        <form id="sf" class="grid" style="margin-top:12px" novalidate>
+          <label>First date<input type="date" id="s-date" required></label>
+          <label>Start times (comma separated)<input id="s-times" placeholder="4:00pm, 5:00pm, 6:00pm" required></label>
+          <label>Lesson length<select id="s-min"><option value="60">60 min</option><option value="30">30 min</option><option value="15">15 min (intro call)</option><option value="90">90 min</option></select></label>
+          <label>Repeat weekly for<select id="s-rep"><option value="1">Just this day</option><option value="4">4 weeks</option><option value="8">8 weeks</option><option value="12">12 weeks</option></select></label>
+          <button class="btn" type="submit">Add times</button>
+        </form><p id="ss" class="stt" hidden role="status" aria-live="polite"></p></div>
+      <div class="panel"><h2>Upcoming times</h2><div id="sll"><p class="soft">Loading…</p></div></div>
+    </div>
+
+    <div data-p="notes" hidden>
+      <div class="panel"><h2>Send a progress note</h2><p class="smp" style="margin-top:4px">The parent gets it by email and can see it in their parent account.</p>
+        <form id="nf" class="grid" style="margin-top:12px" novalidate>
+          <label>Parent email<input id="n-email" type="email" list="emails" required></label>
+          <label>Student<input id="n-stu"></label>
+          <label style="grid-column:1/-1">Note<textarea id="n-text" required placeholder="What we covered, how it went, what to practice…"></textarea></label>
+          <button class="btn" type="submit" id="nb">Save &amp; email note</button>
+        </form><datalist id="emails"></datalist><p id="ns" class="stt" hidden role="status" aria-live="polite"></p></div>
+      <div class="panel"><h2>Recent notes</h2><div id="nl"></div></div>
+    </div>
+
+    <div data-p="rev" hidden><div class="panel"><h2>Reviews</h2><p class="smp" style="margin-top:4px">New reviews stay hidden until you approve them.</p></div><div id="rvl"></div></div>
+
+    <div data-p="res" hidden>
+      <div class="panel"><h2>Add a study resource</h2>
+        <form id="rf" class="grid" style="margin-top:12px" novalidate>
+          <label>Title<input id="x-title" required></label>
+          <label>Link (https://…)<input id="x-url" type="url" required></label>
+          <label>Tag<input id="x-tag" placeholder="Math · Grade 5"></label>
+          <label style="grid-column:1/-1">Short description<input id="x-desc"></label>
+          <button class="btn" type="submit">Add resource</button>
+        </form><p id="xs" class="stt" hidden role="status" aria-live="polite"></p></div>
+      <div id="xl"></div>
+    </div>
+
+    <div data-p="set" hidden>
+      <div class="panel"><h2>Settings</h2>
+        <form id="cf" class="grid" style="margin-top:12px" novalidate></form>
+        <button class="btn" id="cb" type="button" style="margin-top:14px">Save settings</button><p id="cs" class="stt" hidden role="status" aria-live="polite"></p></div>
+    </div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const show=(el,k,m)=>{el.hidden=false;el.className='stt '+k;el.textContent=m};
+const SB='https://cytehmkzdrqckhqtyxxu.supabase.co';
+let sb=null;try{sb=window.supabase.createClient(SB,'sb_publishable_Vwt-a2KNms0oQtHyq3cmcg_Xjq76p1C')}catch(e){}
+const dt=t=>new Date(t).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+
+$('lf').addEventListener('submit',async e=>{e.preventDefault();const em=$('le').value.trim();if(!em)return;$('lb').disabled=true;const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});$('lb').disabled=false;error?show($('ls'),'er',error.message):show($('ls'),'ok','Check your email for the sign-in link.')});
+$('out').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
+
+const T=[['req','Requests'],['cal','Calendar'],['notes','Progress notes'],['rev','Reviews'],['res','Resources'],['set','Settings']];
+let tab='req';
+const drawTabs=(counts={})=>{$('tabs').innerHTML=T.map(([k,l])=>`<button role="tab" data-k="${k}" aria-selected="${k===tab}">${l}${counts[k]?`<b>${counts[k]}</b>`:''}</button>`).join('');document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==tab)};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.k;refreshCounts();({req:loadReq,cal:loadSlots,notes:loadNotes,rev:loadRev,res:loadRes,set:loadCfg})[tab]()});
+
+/* requests */
+let reqs=[];
+async function loadReq(){const {data,error}=await sb.from('tutoring_submissions').select('*').order('created_at',{ascending:false}).limit(300);if(error){$('rql').innerHTML=`<p class="err">${esc(error.message)}</p>`;return}reqs=data;$('emails').innerHTML=[...new Set(data.map(r=>r.email))].map(e=>`<option value="${esc(e)}">`).join('');drawReq()}
+function drawReq(){const f=$('rqf').value,q=$('rqs').value.trim().toLowerCase();
+ const a=reqs.filter(r=>(f==='all'||(f==='open'?!r.replied&&r.status!=='cancelled':r.kind===f))&&(!q||(r.name+' '+r.email).toLowerCase().includes(q)));
+ $('rql').innerHTML=a.length?a.map(r=>`<div class="item ${r.replied?'':'new'}" data-id="${r.id}">
+  <div class="top"><b>${esc(r.name)}</b><span class="tag">${r.kind==='message'?'Message':'Booking'}</span>${r.paid?'<span class="tag">Paid</span>':''}<span class="smp">${esc(dt(r.created_at))}</span></div>
+  <div class="kv"><div><span>Email </span><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></div>${r.phone?`<div><span>Phone </span>${esc(r.phone)}</div>`:''}${r.grade?`<div><span>Grade </span>${esc(r.grade)}</div>`:''}${r.subject?`<div><span>Subject </span>${esc(r.subject)}</div>`:''}${r.plan?`<div><span>Plan </span>${esc(r.plan)}</div>`:''}${r.schedule?`<div><span>Time </span>${esc(r.schedule)}</div>`:''}${r.referral_code?`<div><span>Referral </span>${esc(r.referral_code)}</div>`:''}</div>
+  ${r.notes?`<div class="msg">${esc(r.notes)}</div>`:''}
+  ${r.email_error?`<p class="err" style="margin-top:6px">Email problem: ${esc(r.email_error.slice(0,200))}</p>`:''}
+  <div class="acts"><select data-a="status" aria-label="Status">${['new','confirmed','done','cancelled'].map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select>
+  <label class="chk"><input type="checkbox" data-a="replied" ${r.replied?'checked':''}>Replied</label>
+  <label class="chk"><input type="checkbox" data-a="paid" ${r.paid?'checked':''}>Paid</label>
+  <a class="btn ln sm" href="mailto:${esc(r.email)}?subject=${encodeURIComponent('Re: your tutoring request')}">Reply by email</a>
+  <button class="btn dl sm" data-a="del" type="button">Delete</button></div></div>`).join(''):'<div class="panel soft">Nothing here. 🎉</div>'}
+$('rqf').addEventListener('change',drawReq);$('rqs').addEventListener('input',drawReq);
+$('rql').addEventListener('change',async e=>{const el=e.target,id=+el.closest('.item').dataset.id,a=el.dataset.a;if(!a)return;const val=el.type==='checkbox'?el.checked:el.value;const r=reqs.find(x=>x.id===id);
+ const upd={[a]:val};const {error}=await sb.from('tutoring_submissions').update(upd).eq('id',id);if(error){alertBox(error.message);return}Object.assign(r,upd);
+ if(a==='status'&&val==='cancelled'&&r.slot_id){await sb.from('slots').update({booked:false,booking_id:null}).eq('id',r.slot_id)}
+ drawReq();refreshCounts()});
+$('rql').addEventListener('click',async e=>{const b=e.target.closest('[data-a=del]');if(!b)return;const it=b.closest('.item'),id=+it.dataset.id;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Tap again to delete';return}const r=reqs.find(x=>x.id===id);if(r&&r.slot_id)await sb.from('slots').update({booked:false,booking_id:null}).eq('id',r.slot_id);const {error}=await sb.from('tutoring_submissions').delete().eq('id',id);if(error){alertBox(error.message);return}reqs=reqs.filter(x=>x.id!==id);drawReq();refreshCounts()});
+const alertBox=m=>{const p=document.createElement('p');p.className='stt er';p.textContent=m;$('rql').prepend(p);setTimeout(()=>p.remove(),5000)};
+
+/* calendar */
+function toUTC(dateStr,timeStr){const m=timeStr.trim().toLowerCase().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/);if(!m)return null;let h=+m[1];const mi=+(m[2]||0);if(m[3]==='pm'&&h<12)h+=12;if(m[3]==='am'&&h===12)h=0;if(h>23||mi>59)return null;
+ const guess=new Date(`${dateStr}T${String(h).padStart(2,'0')}:${String(mi).padStart(2,'0')}:00Z`);const et=new Date(guess.toLocaleString('en-US',{timeZone:'America/New_York'}));const ut=new Date(guess.toLocaleString('en-US',{timeZone:'UTC'}));return new Date(guess.getTime()+(ut-et)).toISOString()}
+$('sf').addEventListener('submit',async e=>{e.preventDefault();const d=$('s-date').value,ts=$('s-times').value.split(',').map(s=>s.trim()).filter(Boolean),rep=+$('s-rep').value,min=+$('s-min').value;if(!d||!ts.length){show($('ss'),'er','Pick a date and at least one time.');return}
+ const rows=[];for(let w=0;w<rep;w++){const day=new Date(d+'T12:00:00Z');day.setUTCDate(day.getUTCDate()+7*w);const ds=day.toISOString().slice(0,10);for(const t of ts){const iso=toUTC(ds,t);if(!iso){show($('ss'),'er',`"${t}" isn't a time I understand. Try 4:30pm.`);return}if(new Date(iso)>new Date())rows.push({starts_at:iso,minutes:min})}}
+ if(!rows.length){show($('ss'),'er','Those times are all in the past.');return}
+ const {error}=await sb.from('slots').upsert(rows,{onConflict:'starts_at',ignoreDuplicates:true});error?show($('ss'),'er',error.message):(show($('ss'),'ok',`Added ${rows.length} open time${rows.length>1?'s':''}.`),loadSlots())});
+async function loadSlots(){const {data,error}=await sb.from('slots').select('id,starts_at,minutes,booked').gte('starts_at',new Date().toISOString()).order('starts_at').limit(400);if(error){$('sll').innerHTML=`<p class="err">${esc(error.message)}</p>`;return}
+ if(!data.length){$('sll').innerHTML='<p class="soft">No upcoming times. Add some above so parents can book.</p>';return}
+ const g={};data.forEach(s=>{const k=new Date(s.starts_at).toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',month:'long',day:'numeric'});(g[k]=g[k]||[]).push(s)});
+ $('sll').innerHTML=Object.entries(g).map(([k,a])=>`<div class="slotday"><h3>${esc(k)}</h3>${a.map(s=>`<span class="sl ${s.booked?'bk':''}">${esc(new Date(s.starts_at).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}))} · ${s.minutes}m${s.booked?' · booked':`<button type="button" data-id="${s.id}" aria-label="Remove this time">×</button>`}</span>`).join('')}</div>`).join('')}
+$('sll').addEventListener('click',async e=>{const b=e.target.closest('button[data-id]');if(!b)return;await sb.from('slots').delete().eq('id',+b.dataset.id).eq('booked',false);loadSlots()});
+
+/* notes */
+$('nf').addEventListener('submit',async e=>{e.preventDefault();const body={parent_email:$('n-email').value.trim(),student:$('n-stu').value.trim(),note:$('n-text').value.trim()};if(!body.parent_email||!body.note){show($('ns'),'er','Add the parent email and a note.');return}
+ $('nb').disabled=true;const {data,error}=await sb.functions.invoke('send-note',{body});$('nb').disabled=false;
+ if(error||!data?.ok){show($('ns'),'er',data?.error||error?.message||'Could not save the note.');return}
+ $('n-text').value='';show($('ns'),'ok',data.emailed?'Saved and emailed to the parent.':'Saved. The email could not be sent yet, but the parent can see it in their account.');loadNotes()});
+async function loadNotes(){if(!reqs.length)await loadReq();const {data}=await sb.from('progress_notes').select('*').order('created_at',{ascending:false}).limit(50);$('nl').innerHTML=data&&data.length?data.map(n=>`<div class="item"><div class="top"><b>${esc(n.student||n.parent_email)}</b><span class="smp">${esc(n.parent_email)} · ${esc(dt(n.created_at))}</span></div><div class="msg">${esc(n.note)}</div></div>`).join(''):'<p class="soft">No notes yet.</p>'}
+
+/* reviews */
+async function loadRev(){const {data}=await sb.from('reviews').select('*').order('created_at',{ascending:false}).limit(100);$('rvl').innerHTML=data&&data.length?data.map(r=>`<div class="item ${r.approved?'':'new'}" data-id="${r.id}"><div class="top"><b>${'★'.repeat(r.rating)}</b><span>${esc(r.name)}${r.relation?', '+esc(r.relation):''}</span><span class="tag">${r.approved?'Showing on site':'Waiting for approval'}</span></div><div class="msg">${esc(r.body)}</div><div class="acts"><button class="btn sm ${r.approved?'ln':''}" data-a="ap" type="button">${r.approved?'Hide':'Approve'}</button><button class="btn dl sm" data-a="del" type="button">Delete</button></div></div>`).join(''):'<div class="panel soft">No reviews yet.</div>'}
+$('rvl').addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=+b.closest('.item').dataset.id;
+ if(b.dataset.a==='ap'){const on=b.textContent==='Approve';await sb.from('reviews').update({approved:on}).eq('id',id)}else{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Tap again to delete';return}await sb.from('reviews').delete().eq('id',id)}loadRev();refreshCounts()});
+
+/* resources */
+$('rf').addEventListener('submit',async e=>{e.preventDefault();const row={title:$('x-title').value.trim(),url:$('x-url').value.trim(),tag:$('x-tag').value.trim()||null,description:$('x-desc').value.trim()||null};if(!row.title||!/^https:\/\//.test(row.url)){show($('xs'),'er','Add a title and a link that starts with https://');return}
+ const {error}=await sb.from('resources').insert(row);if(error){show($('xs'),'er',error.message);return}e.target.reset();show($('xs'),'ok','Added to the site.');loadRes()});
+async function loadRes(){const {data}=await sb.from('resources').select('*').order('created_at',{ascending:false});$('xl').innerHTML=data&&data.length?data.map(r=>`<div class="item" data-id="${r.id}"><div class="top"><b>${esc(r.title)}</b>${r.tag?`<span class="tag">${esc(r.tag)}</span>`:''}<span class="tag">${r.published?'Showing':'Hidden'}</span></div><p class="smp" style="margin-top:4px;overflow-wrap:anywhere">${esc(r.url)}</p>${r.description?`<p style="margin-top:4px">${esc(r.description)}</p>`:''}<div class="acts"><button class="btn ln sm" data-a="pub" type="button">${r.published?'Hide':'Show'}</button><button class="btn dl sm" data-a="del" type="button">Delete</button></div></div>`).join(''):'<div class="panel soft">No resources yet.</div>'}
+$('xl').addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=+b.closest('.item').dataset.id;if(b.dataset.a==='pub')await sb.from('resources').update({published:b.textContent==='Show'}).eq('id',id);else{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Tap again to delete';return}await sb.from('resources').delete().eq('id',id)}loadRes()});
+
+/* settings */
+const CF=[['business_name','Business name','The name used in emails'],['notify_email','Tutor notification email','Where new requests and messages go'],['sms_gateway','Text alert address','Carrier email-to-text address, like 7045551234@vtext.com'],['from_email','Send emails from','Change once your domain is verified in Resend'],['site_url','Website address','e.g. https://clearcourse.com'],['referral_discount','Referral reward text','Shown on the site'],['pay_link_single','Payment link: single lesson','Stripe Payment Link'],['pay_link_4','Payment link: 4 lessons','Stripe Payment Link'],['pay_link_8','Payment link: 8 lessons','Stripe Payment Link']];
+async function loadCfg(){const {data}=await sb.from('app_config').select('key,value');const c=Object.fromEntries((data||[]).map(x=>[x.key,x.value]));$('cf').innerHTML=CF.map(([k,l,h])=>`<label>${esc(l)}<input data-k="${k}" id="c-${k}" value="${esc(c[k]||'')}"><span class="smp" style="font-weight:500">${esc(h)}</span></label>`).join('')}
+$('cb').addEventListener('click',async()=>{const rows=[...$('cf').querySelectorAll('input')].map(i=>({key:i.dataset.k,value:i.value.trim()}));const bad=rows.find(r=>r.key.startsWith('pay_link')&&r.value&&!/^https:\/\//.test(r.value));if(bad){show($('cs'),'er','Payment links must start with https://');return}const {error}=await sb.from('app_config').upsert(rows);error?show($('cs'),'er',error.message):show($('cs'),'ok','Saved.')});
+
+async function refreshCounts(){const [a,b]=await Promise.all([sb.from('tutoring_submissions').select('id',{count:'exact',head:true}).eq('replied',false).neq('status','cancelled'),sb.from('reviews').select('id',{count:'exact',head:true}).eq('approved',false)]);drawTabs({req:a.count||0,rev:b.count||0})}
+
+async function start(user){const {data:ok}=await sb.rpc('is_admin');if(!ok){show($('ls'),'er',`${user.email} isn't on the admin list.`);await sb.auth.signOut();return}
+ $('login').hidden=true;$('app').hidden=false;$('out').hidden=false;drawTabs();refreshCounts();loadReq()}
+if(sb){sb.auth.getSession().then(({data})=>{if(data.session)start(data.session.user)});sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_IN'&&s&&$('app').hidden)start(s.user)})}
+}
+</script>
+</body>
+</html>
